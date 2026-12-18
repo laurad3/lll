@@ -1,0 +1,44 @@
+/* Page-level structure: header, main, footer and content width. */
+@layer layout {
+  body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .wrapper {
+    inline-size: min(100% - 2 * var(--gutter), var(--content-width));
+    margin-inline: auto;
+  }
+
+  .site-header,
+  .site-footer {
+    padding-block: var(--space-l);
+  }
+
+  .site-header .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  main {
+    padding-block: var(--space-2xl);
+
+    & > section + section {
+      margin-block-start: var(--space-2xl);
+    }
+  }
+
+  .site-footer {
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+
+  /* Vertical rhythm for any block of flowing content */
+  .flow > * + * {
+    margin-block-start: var(--flow-space, 1em);
+  }
+}

@@ -1,0 +1,13 @@
+/*
+  Entry stylesheet. Imported from src/main.ts.
+
+  @layer sets the cascade order up front: later layers win over earlier ones,
+  regardless of selector specificity. Unlayered CSS beats all layers.
+*/
+@layer reset, tokens, base, layout, components, utilities;
+
+@import './reset.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';

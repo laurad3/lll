@@ -1,0 +1,27 @@
+---
+// The home page. Files in src/pages/ become pages: this one is served at /.
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="Laura — Personal site">
+  <section class="flow" aria-labelledby="intro-title">
+    <p class="eyebrow">Hello</p>
+    <h1 id="intro-title">Hi, I'm Laura.</h1>
+    <p class="lede">I build things for the web. This is my personal site and a place to try out new ideas.</p>
+  </section>
+
+  <section id="about" class="flow" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>A few words about me will go here.</p>
+  </section>
+
+  <section id="projects" class="flow" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <p>Things I've made and experiments I'm running.</p>
+  </section>
+
+  <section id="contact" class="flow" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>Links to find me elsewhere.</p>
+  </section>
+</Base>

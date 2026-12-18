@@ -1,0 +1,12 @@
+{
+  // Astro's preset sets the bundler-mode options (noEmit, moduleResolution,
+  // verbatimModuleSyntax, strict, ...) and which files to include.
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // Our own extra rules on top of the preset:
+    "erasableSyntaxOnly": true, // no enums/namespaces – TS must be "JS + types"
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}

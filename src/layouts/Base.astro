@@ -1,0 +1,49 @@
+---
+// Shared page shell: <head>, header and footer. Every page wraps its content in this.
+// Frontmatter runs at build time, in Node; nothing here is sent to the browser.
+import '../styles/main.css'
+import { withBase } from '../utils/url'
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const { title, description = 'Personal website and playground.' } = Astro.props
+const year = new Date().getFullYear() // the build year, fixed until the next build
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrapper">
+        <a class="logo" href={withBase()}>Laura</a>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrapper">
+        <p>&copy; {year} Laura</p>
+      </div>
+    </footer>
+  </body>
+</html>
